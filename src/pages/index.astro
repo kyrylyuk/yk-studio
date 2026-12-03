@@ -1,0 +1,329 @@
+---
+import '../styles/global.css';
+import Btn from '../components/Btn.astro';
+
+const principles = [
+  { n: '01', t: 'Pixel-perfect.', s: 'Built exactly to the design.', p: 'Every spacing, size and breakpoint matches the Figma file. What you approved is what goes live.', icon: 'grid' },
+  { n: '02', t: 'Clean structure.', s: 'Easy to edit, easy to grow.', p: 'Client-First classes, reusable components and variables keep the project tidy for your team.', icon: 'layers' },
+  { n: '03', t: 'CMS that fits.', s: 'Planned around your content.', p: 'Collections and fields are designed before the build, so editors update the site without help.', icon: 'db' },
+  { n: '04', t: 'Clear updates.', s: 'Verified, not just “done”.', p: 'You get regular status updates and a checked result on staging before anything is published.', icon: 'check' },
+];
+
+const tools = ['Webflow', 'Figma', 'Client-First', 'Relume', 'GSAP', 'Finsweet', 'Weglot', 'Swiper.js', 'Spline', 'JavaScript', 'HTML', 'CSS', 'Zapier', 'Google Analytics', 'Claude'];
+
+const steps = [
+  { t: 'Intro call', p: 'A short call about your project, your audience, your deadline and your budget.', tags: ['Free call', 'Goals', 'Timeline'], icon: 'chat' },
+  { t: 'Scope & quote', p: 'I write down what gets built, when and for how much. You get a clear quote before work starts.', tags: ['Scope', 'Planning', 'Quote'], icon: 'doc' },
+  { t: 'Structure', p: 'I plan the class system, components and CMS collections so the site stays easy to maintain.', tags: ['Client-First', 'Components', 'CMS'], icon: 'layers' },
+  { t: 'Build', p: 'The design is built in Webflow to match, tested on phone, tablet and desktop, with interactions and SEO set up.', tags: ['Webflow', 'Interactions', 'SEO'], icon: 'code' },
+  { t: 'Launch & support', p: 'The site goes live on your domain. You get a handover, CMS walkthrough and support after launch.', tags: ['Launch', 'Handover', 'Support'], icon: 'rocket' },
+];
+
+const work = [
+  { name: 'PAGID Racing', d: 'Motorsport brake brand with dealer search', url: 'pagidracing.com' },
+  { name: 'Amateur Chess', d: 'International amateur chess championships', url: 'amateurchess.com' },
+  { name: 'EngOps', d: 'Engineering operations hub and job board', url: 'engops.org' },
+  { name: 'Anschluss-Garantie', d: 'Vehicle warranty lead-gen site', url: 'anschluss-garantie.de' },
+  { name: 'First Digital Labs', d: 'Corporate website with CMS-driven structure', url: 'firstdigitallabs.com' },
+  { name: 'hold my b®', d: 'Animation-rich site for a TikTok content agency', url: 'holdmyb.de' },
+  { name: 'Black Rock Security', d: 'Security services site with inquiry form', url: 'black-rock-security.de' },
+];
+
+const faq = [
+  { g: 'How it works', items: [
+    ['How does a project start?', 'With a short intro call. After that you get a written scope and a quote, and work starts once you approve it.'],
+    ['Do you work with agencies?', 'Yes. Most of my clients are design and marketing agencies in Germany and the US. I can work as part of your team or white-label.'],
+    ['Do you need a finished design?', 'A Figma design is ideal. If you only have a rough idea, we can start from a Relume wireframe and refine it together.'],
+  ]},
+  { g: 'Pricing', items: [
+    ['What does a website cost?', 'It depends on the number of pages, CMS and interactions. The packages below give a starting point; the exact price is in the quote.'],
+    ['Is the price fixed?', 'Yes. The scope and the price are agreed before work starts. Changes outside the scope are quoted separately.'],
+  ]},
+  { g: 'Launch & after', items: [
+    ['Can I edit the site myself?', 'Yes. The CMS and the class structure are set up so your team can edit content without breaking the layout.'],
+    ['Can you migrate my WordPress site?', 'Yes. I have migrated large WordPress sites to Webflow CMS, including content restructuring and redirects.'],
+    ['Will it work on phones and be fast?', 'Every page is tested on phone, tablet and desktop and optimised for speed and on-page SEO.'],
+  ]},
+];
+
+// Line icons (24×24). Used as small icons and, thicker, as dot-matrix pictures.
+const icons: Record<string, string> = {
+  grid: '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/>',
+  layers: '<path d="M12 3 3 8l9 5 9-5-9-5Z"/><path d="m3 13 9 5 9-5"/>',
+  db: '<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path d="M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+  check: '<rect x="5" y="3" width="14" height="18" rx="2"/><path d="m9 12 2 2 4-4"/>',
+  chat: '<path d="M3 4h18v12H10l-5 4.5V16H3V4Z"/>',
+  doc: '<rect x="5" y="2.5" width="14" height="19" rx="1.5"/><path d="m8.5 9 2.2 2.2L15.5 6.5M8.5 15h7M8.5 18h4.5"/>',
+  code: '<rect x="2.5" y="4" width="19" height="16" rx="1.5"/><path d="m9 9.5-2.5 2.5L9 14.5M15 9.5l2.5 2.5-2.5 2.5"/>',
+  rocket: '<path d="M12 2.5c3.2 2.2 5 6.3 4 11.5H8c-1-5.2.8-9.3 4-11.5Z"/><path d="M8 14l-3 3.5h4M16 14l3 3.5h-4M10.5 20.5h3"/><circle cx="12" cy="9" r="1.6"/>',
+};
+const icon = (name: string) => icons[name] || '';
+const dotIcons = steps.map((s) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linejoin="round" stroke-linecap="round">${icon(s.icon)}</svg>`);
+---
+<html lang="en" class="no-js">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>YK STUDIO — Yurii Kyryliuk, Webflow Developer</title>
+  <meta name="description" content="Senior Webflow developer. Figma to Webflow, pixel-perfect, CMS and migrations for agencies in Germany and the US." />
+  <script is:inline>document.documentElement.classList.replace("no-js","js")</script>
+  <link rel="icon" href="yk-logo.svg" type="image/svg+xml" />
+  <link rel="preload" href="fonts/OverusedGrotesk-Medium.otf" as="font" type="font/otf" crossorigin />
+</head>
+<body>
+  <canvas class="trail" id="trail" aria-hidden="true"></canvas>
+  <div class="loader" id="loader"><img src="yk-logo.svg" alt="" width="96" height="96" /></div>
+
+  <header class="site-header">
+    <a class="pill pill--brand" href="#top" aria-label="Home">
+      <img src="yk-logo.svg" alt="" width="36" height="36" />
+      <span>YK STUDIO</span>
+    </a>
+    <nav class="pill pill--nav" aria-label="Main">
+      <a class="hc hc--cta" href="#contact" aria-label="Contact"><svg viewBox="0 0 20 20"><rect x="2.5" y="4.5" width="15" height="11" rx="2"/><path d="M3 5.5l7 5 7-5"/></svg><span class="hc__label">Contact</span></a>
+      <a class="hc" href="#about" aria-label="About"><svg viewBox="0 0 20 20"><circle cx="10" cy="7" r="3.5"/><path d="M3.5 17c.8-3.3 3.3-5 6.5-5s5.7 1.7 6.5 5"/></svg><span class="hc__label">About</span></a>
+      <button class="hc hc--menu" id="menuBtn" aria-expanded="false" aria-controls="menuPanel"><svg viewBox="0 0 20 20"><path d="M4 8h12M4 12h12"/></svg><span>Menu</span></button>
+    </nav>
+  </header>
+  <div class="menu-scrim" id="menuScrim"></div>
+  <div class="menu-panel" id="menuPanel" role="dialog" aria-label="Menu" aria-hidden="true">
+    <div class="menu__head"><span class="menu__label">Menu</span><button class="menu__close" id="menuClose" aria-label="Close menu"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5 5 15"/></svg></button></div>
+    <nav class="menu__list" id="menuList"><span class="menu__hl" id="menuHl"></span>
+      {[['About', '#about'], ['How it works', '#process'], ['Work', '#work'], ['Pricing', '#pricing'], ['FAQ', '#faq'], ['Contact', '#contact']].map(([t, h], i) => (
+        <a class="menu__item" href={h} style={`--d:${i}`}><span class="menu__n">0{i + 1}</span><span class="menu__t">{t}</span></a>
+      ))}
+    </nav>
+    <div class="menu__foot"><span class="live"><i></i>Available for new projects</span><span class="menu__links"><a href="https://linkedin.com/in/ykirilyuk" target="_blank" rel="noopener">LinkedIn</a></span></div>
+  </div>
+
+  <main id="top">
+    <section class="hero dots-bg">
+      <canvas class="hero__dots" id="dots" aria-hidden="true"></canvas>
+      <div class="container hero__inner">
+        <div class="hero__meta">
+          <span class="live"><i></i>Available for new projects</span>
+          <span>Ukraine · Remote</span>
+          <span><b id="clock">--:--</b> in Kyiv</span>
+        </div>
+        <h1 class="hero__title t-title">Every detail matters. <span class="sheen">A Webflow developer who turns your designs into fast, pixel-perfect websites.</span></h1>
+        <div class="hero__cta">
+          <Btn href="#contact" label="Start a project" caption="Free intro call · No obligation" />
+          <Btn href="#work" label="See the work" variant="ghost" />
+        </div>
+      </div>
+      <div class="container wordmark" id="wordmark"><div class="hero__mega" aria-label="YK Studio">
+        <div class="wm__word" data-turn="out">{[...'YK STUDIO'].map((l, i) => <span style={`--i:${i}`}>{l === ' ' ? ' ' : l}</span>)}</div>
+        <div class="wm__word" data-turn="in" aria-hidden="true">{[...'YK STUDIO'].map((l, i) => <span style={`--i:${i}`}>{l === ' ' ? ' ' : l}</span>)}</div>
+      </div></div>
+    </section>
+
+    <section class="section section--dark dots-bg" id="about">
+      <div class="container">
+        <p class="narrative statement" id="statement">{'Every detail matters. I build in Webflow exactly what was designed in Figma, with a structure your team can keep working with.'.split(' ').map((w) => <><span class="w">{w}</span>{' '}</>)}{'One developer from first file to launch,'.split(' ').map((w) => <><span class="w w--accent">{w}</span>{' '}</>)}{'so nothing gets lost along the way.'.split(' ').map((w) => <><span class="w">{w}</span>{' '}</>)}</p>
+        <div class="bento">
+          <article class="card card--intro reveal">
+            <div class="avatars"><img src="avatar.jpg" alt="Yurii Kyryliuk" width="56" height="56" loading="lazy" /><span class="logo-chip"><img src="yk-logo.svg" alt="" width="40" height="40" /></span></div>
+            <div>
+              <h3 class="t-narrative">One developer.<br /><span>From Figma to launch.</span></h3>
+              <p>I’m Yurii Kyryliuk, a senior Webflow developer from Ukraine with 6+ years in Webflow and 100+ projects for agencies in Germany and the US. You talk to the person who builds your site.</p>
+              <Btn href="#contact" label="Work with me" variant="small" />
+            </div>
+          </article>
+          {principles.map((p) => (
+            <article class="card card--small reveal">
+              <span class="card__n">{p.n}</span>
+              <h3 class="t-heading">{p.t}<br /><span>{p.s}</span></h3>
+              <p>{p.p}</p>
+              <svg class="card__icon" viewBox="0 0 24 24" set:html={icon(p.icon)} />
+            </article>
+          ))}
+          <article class="card card--tools reveal">
+            <h3 class="t-heading">The tools.<br /><span>Picked for the job, not the trend.</span></h3>
+            <div class="marquee"><div class="marquee__track">
+              {[...tools, ...tools].map((t) => <span class="chip">{t}</span>)}
+            </div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process" style={`--steps:${steps.length}`}>
+      <div class="process__sticky dots-bg">
+        <div class="process__head container">
+          <span class="eyebrow"><i></i>How it works</span>
+          <h2 class="process__heading">From first call to launch.</h2>
+          <span class="process__count"><b id="stepNow">01</b> / 0{steps.length}</span>
+        </div>
+        <div class="dial" id="dial">
+          <div class="dial__ring"></div>
+          {steps.map((_, i) => (
+            <span class={`dial__n ${i === 0 ? 'is-active' : ''}`} style={`--a:${i * 22}deg`}><i></i><b>0{i + 1}</b></span>
+          ))}
+        </div>
+        <canvas class="process__dots" id="stepDots" aria-hidden="true" data-icons={JSON.stringify(dotIcons)}></canvas>
+        <div class="process__stage">
+          {steps.map((s, i) => (
+            <div class={`step ${i === 0 ? 'is-active' : ''}`} data-step={i}>
+              <span class="step__label">STEP 0{i + 1}</span>
+              <h3 class="t-display">{s.t}</h3>
+              <p>{s.p}</p>
+              <div class="tags">{s.tags.map((t) => <span>{t}</span>)}</div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="orbit dots-bg" id="work" style={`--n:${work.length}`}>
+      <div class="orbit__stage">
+        <div class="orbit__top container"><span class="eyebrow eyebrow--dark"><i></i>Selected work</span><span class="orbit__count"><b id="orbitNow">01</b> / 0{work.length}</span></div>
+        <div class="orbit__scene">
+          <h2 class="orbit__title" id="orbitTitle"><span class="orbit__line">Made with care.</span><span class="orbit__line orbit__line--accent">Built to last.</span></h2>
+          <div class="orbit__ring" id="orbitRing">
+            {work.map((w, i) => (
+              <a class="orbit__card" href={`https://${w.url}`} target="_blank" rel="noopener" tabindex="-1" style={`--i:${i}`} data-name={w.name} data-tag={w.d} data-url={`https://${w.url}`}>
+                <span class="orbit__shot"><span>[СКРИНШОТ: {w.name}]</span></span>
+              </a>
+            ))}
+          </div>
+        </div>
+        <div class="orbit__bottom container">
+          <div class="orbit__now"><span class="orbit__name" id="orbitName">{work[0].name}</span><span class="orbit__tag" id="orbitTag">{work[0].d}</span></div>
+          <div class="orbit__nav">
+            <button class="orbit__arrow" id="orbitPrev" aria-label="Previous project"><svg viewBox="0 0 16 16"><path d="M13 8H3M7 4 3 8l4 4" /></svg></button>
+            <button class="orbit__arrow" id="orbitNext" aria-label="Next project"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></button>
+            <a class="btn" id="orbitGo" href={`https://${work[0].url}`} target="_blank" rel="noopener">
+              <span class="btn__copy"><span class="btn__label">View project</span></span>
+              <span class="btn__reveal" aria-hidden="true"><span class="btn__copy"><span class="btn__label">View project</span></span></span>
+              <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="work dots-bg" id="work-list">
+      <div class="container">
+        <div class="work__head"><span class="eyebrow eyebrow--dark"><i></i>Selected work</span><span class="process__count">0{work.length} projects</span></div>
+        <h2 class="t-mega work__title reveal">Made with care.<br /><span>Built to last.</span></h2>
+        <div class="work__grid">
+          {work.map((w, i) => (
+            <a class="case reveal" href={`https://${w.url}`} target="_blank" rel="noopener">
+              <span class="case__media">
+                <span class="case__img"><span>[СКРИНШОТ: {w.name}]</span></span>
+                <span class="case__go" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+              </span>
+              <span class="case__meta">
+                <span><span class="case__title">{w.name}</span><span class="case__tag">{w.d}</span></span>
+                <span class="case__n">0{i + 1}</span>
+              </span>
+            </a>
+          ))}
+        </div>
+        <p class="work__note">Read-only Webflow links available on request — see how each project is built inside.</p>
+      </div>
+    </section>
+
+    <section class="section section--paper" id="pricing">
+      <div class="container">
+        <div class="split-head">
+          <div><span class="eyebrow eyebrow--dark"><i></i>Pricing</span><h2 class="t-display">Choose.<br /><span>Your project.</span></h2></div>
+          <p>One clear price per project, agreed before work starts. Pick the size that fits, or let’s work it out together.</p>
+        </div>
+        <div class="pricing">
+          <article class="plan">
+            <div class="plan__top plan__top--gray">
+              <h3 class="t-title">Landing page</h3>
+              <div class="plan__price"><small>From</small><strong>[ЦІНА]</strong><em>/project</em></div>
+            </div>
+            <p>A landing page or small site built in Webflow from your Figma design.</p>
+            <ul><li>Figma to Webflow, pixel-perfect</li><li>Up to 5 pages, fully responsive</li><li>Client-First class structure</li><li>On-page SEO basics</li><li>Launch and handover</li></ul>
+            <Btn href="#contact" label="Start a small project" variant="dark" full />
+          </article>
+          <article class="plan">
+            <div class="plan__top plan__top--accent">
+              <h3 class="t-title">Full website <span class="badge">CMS & interactions</span></h3>
+              <div class="plan__price"><small>From</small><strong>[ЦІНА]</strong><em>/project</em></div>
+            </div>
+            <p>A full Webflow website with CMS. Everything in the landing page, plus:</p>
+            <ul><li>CMS architecture & collections</li><li>Components & variables</li><li>GSAP & Webflow interactions</li><li>Localization (Weglot / Webflow)</li></ul>
+            <Btn href="#contact" label="Start a full website" full />
+          </article>
+          <article class="plan">
+            <div class="plan__top plan__top--white">
+              <h3 class="t-title">Migration & support</h3>
+              <div class="plan__price"><small>Price</small><strong>On request</strong></div>
+            </div>
+            <p>WordPress to Webflow migration, ongoing updates for agencies, or a mix of both.</p>
+            <ul><li>Free intro call</li><li>Content audit & CMS plan</li><li>Large content migrations</li><li>Hourly or monthly support</li><li>White-label for agencies</li></ul>
+            <Btn href="#contact" label="Ask for a quote" variant="ghost" full />
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--paper section--tight" id="faq">
+      <div class="container faq">
+        <div class="faq__aside">
+          <span class="eyebrow eyebrow--dark"><i></i>FAQ</span>
+          <h2 class="t-display">Your questions.<br /><span>My answers.</span></h2>
+          <p>Not on the list? Ask in the form below. [ЧАС ВІДПОВІДІ]</p>
+        </div>
+        <div class="faq__list">
+          {faq.map((g) => (
+            <div class="faq__group">
+              <h3 class="faq__group-title">{g.g}</h3>
+              {g.items.map(([q, a]) => (
+                <details><summary>{q}<span class="plus"></span></summary><p>{a}</p></details>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--white" id="contact">
+      <div class="container contact">
+        <div>
+          <span class="eyebrow eyebrow--dark"><i></i>Contact</span>
+          <h2 class="t-display">Another question?<br /><span>Let’s talk.</span></h2>
+          <p class="contact__lead">Got a project, or just a question about one? Send it over and I’ll get back to you [ЧАС ВІДПОВІДІ].</p>
+          <ul class="contact__facts"><li class="live"><i></i>Available for new projects</li><li>Reply [ЧАС ВІДПОВІДІ]</li><li>Ukraine · Remote (CET-friendly)</li></ul>
+        </div>
+        <form class="form" id="contactForm">
+          <label>First name<input name="first" placeholder="Your first name" autocomplete="given-name" /></label>
+          <label>Last name<input name="last" placeholder="Your last name" autocomplete="family-name" /></label>
+          <label>Email<input type="email" name="email" placeholder="you@company.com" autocomplete="email" /></label>
+          <label>Company<input name="company" placeholder="Company or agency" autocomplete="organization" /></label>
+          <label class="full">Project type<select name="type"><option>Choose a project type</option><option>Landing page</option><option>Full website</option><option>Migration to Webflow</option><option>Ongoing support</option></select></label>
+          <label class="full">Message<textarea name="message" rows="5" placeholder="Tell me about your project"></textarea></label>
+          <Btn label="Send message" type="submit" />
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer dots-bg">
+    <div class="container">
+      <div class="footer__cta">
+        <Btn href="#contact" label="Start a project" caption="Free intro call · No obligation" />
+        <Btn href="#pricing" label="See pricing" variant="ghost" />
+      </div>
+      <div class="footer__grid">
+        <div>
+          <span class="pill pill--brand"><img src="yk-logo.svg" alt="" width="36" height="36" /><span>YK STUDIO</span></span>
+          <p>Webflow development for agencies and companies. Based in Ukraine, working remotely.</p>
+          <p class="live"><i></i>Available for new projects</p>
+        </div>
+        <div><h2 class="footer__heading">Explore</h2><a href="#process">How it works</a><a href="#work">Work</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a></div>
+        <div><h2 class="footer__heading">Services</h2><a href="#pricing">Figma to Webflow</a><a href="#pricing">Webflow CMS</a><a href="#pricing">WordPress migration</a></div>
+        <div><h2 class="footer__heading">Elsewhere</h2><a href="https://linkedin.com/in/ykirilyuk" target="_blank" rel="noopener">LinkedIn</a><a href="#contact">Contact form</a></div>
+      </div>
+      <div class="footer__bottom"><span>© {new Date().getFullYear()} Yurii Kyryliuk — All rights reserved.</span><span>Built with Astro</span></div>
+    </div>
+    <canvas class="footer__noise" id="noise" aria-hidden="true"></canvas>
+  </footer>
+
+  <script src="../scripts/main.ts"></script>
+</body>
+</html>

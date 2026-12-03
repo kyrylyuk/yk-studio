@@ -1,0 +1,18 @@
+---
+interface Props {
+  href?: string;
+  label: string;
+  caption?: string;
+  variant?: 'accent' | 'ghost' | 'dark' | 'small';
+  type?: 'submit' | 'button';
+  full?: boolean;
+}
+const { href, label, caption, variant = 'accent', type, full = false } = Astro.props;
+const Tag = href ? 'a' : 'button';
+const cls = `btn btn--${variant}${full ? ' btn--full' : ''}`;
+---
+<Tag class={cls} href={href} type={href ? undefined : (type ?? 'button')}>
+  <span class="btn__copy"><span class="btn__label">{label}</span>{caption && <span class="btn__caption">{caption}</span>}</span>
+  <span class="btn__reveal" aria-hidden="true"><span class="btn__copy"><span class="btn__label">{label}</span>{caption && <span class="btn__caption">{caption}</span>}</span></span>
+  <span class="btn__dot" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" /></svg></span>
+</Tag>
