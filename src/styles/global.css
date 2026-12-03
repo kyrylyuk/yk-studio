@@ -1,7 +1,7 @@
 /* ===== Fonts (Overused Grotesk, SIL OFL — see /fonts/OFL-LICENSE.txt) ===== */
-@font-face { font-family: "Overused Grotesk"; src: url("../fonts/OverusedGrotesk-Book.otf") format("opentype"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Overused Grotesk"; src: url("../fonts/OverusedGrotesk-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Overused Grotesk"; src: url("../fonts/OverusedGrotesk-SemiBold.otf") format("opentype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Overused Grotesk"; src: url("/yk-studio/fonts/OverusedGrotesk-Book.otf") format("opentype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Overused Grotesk"; src: url("/yk-studio/fonts/OverusedGrotesk-Medium.otf") format("opentype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Overused Grotesk"; src: url("/yk-studio/fonts/OverusedGrotesk-SemiBold.otf") format("opentype"); font-weight: 600; font-display: swap; }
 
 /* ===== Tokens: every colour, font, radius and curve lives here ===== */
 :root {
