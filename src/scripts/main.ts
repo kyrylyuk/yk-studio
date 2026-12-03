@@ -1,3 +1,4 @@
+import { initOrbitGL } from './orbit-gl';
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -79,6 +80,11 @@ let orbitIdx = -1;
 const orbitData = cards.map((c) => ({ name: c.dataset.name || '', tag: c.dataset.tag || '', url: c.dataset.url || '#' }));
 // scroll range: 0–0.12 title intro, then one full turn
 const ORBIT_START = 0.12;
+const orbitGL = { angle: 0, show: 0 };
+const orbitStage = orbit?.querySelector<HTMLElement>('.orbit__stage');
+if (orbit && orbitStage && matchMedia('(min-width: 992px)').matches) {
+  try { if (initOrbitGL(orbitStage, cards.map((c) => ({ name: c.dataset.name || '', tag: c.dataset.tag || '', url: c.dataset.url || '#', img: c.dataset.img })), () => orbitGL)) orbit.classList.add('is-gl'); } catch (e) { console.warn('orbit gl', e); }
+}
 
 const onScroll = () => {
   const vh = innerHeight;
@@ -124,6 +130,7 @@ const onScroll = () => {
     const angle = turn * 360 * ((n - 1) / n);
     ring.style.setProperty('--turn', `${-angle}deg`);
     ring.style.setProperty('--show', intro.toFixed(3));
+    orbitGL.angle = angle; orbitGL.show = intro;
     cards.forEach((c, i) => {
       // facing factor: 1 at the front, 0 at the back
       let a = ((i * step - angle) % 360 + 360) % 360; if (a > 180) a -= 360;

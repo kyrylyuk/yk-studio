@@ -441,4 +441,7 @@ details p { padding: 0 3rem 1.25rem 0; color: var(--muted); }
 .orbit__arrow:hover { background: var(--ink); color: var(--surface); }
 .orbit__arrow:active { scale: .92; }
 @media (min-width: 992px) { .work { display: none; } }
+/* WebGL ring (bent cards, pixel edges) replaces the CSS ring when it starts */
+.orbit__gl { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 160; pointer-events: none; }
+.orbit.is-gl .orbit__ring { display: none; }
 @media (max-width: 991px) { .orbit { height: 0; overflow: hidden; } }
