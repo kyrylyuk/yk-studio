@@ -12,6 +12,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^7.4.8"
+    "@types/matter-js": "0.20.2",
+    "astro": "^7.4.8",
+    "matter-js": "0.20.0"
   }
 }

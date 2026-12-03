@@ -1,4 +1,5 @@
 import { initOrbitGL } from './orbit-gl';
+import { initPile } from './pile';
 const css = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -331,6 +332,10 @@ if (trail && !reduced && matchMedia('(hover: hover)').matches) {
     if (cells.size) requestAnimationFrame(draw); else running = false;
   };
 }
+
+// ---------- Word pile ----------
+const pileEl = document.getElementById('pile');
+if (pileEl && !reduced) initPile(pileEl);
 
 // ---------- Contact form (no backend yet) ----------
 document.getElementById('contactForm')?.addEventListener('submit', (e) => e.preventDefault());

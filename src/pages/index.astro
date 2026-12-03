@@ -11,6 +11,10 @@ const principles = [
 
 const tools = ['Webflow', 'Figma', 'Client-First', 'Relume', 'GSAP', 'Finsweet', 'Weglot', 'Swiper.js', 'Spline', 'JavaScript', 'HTML', 'CSS', 'Zapier', 'Google Analytics', 'Claude'];
 
+// words that fall into the pile (highlighted ones get the blue gradient)
+const pile = ['scope', 'Webflow', 'own', 'pixel-perfect', 'CMS', 'GSAP', 'code', 'fast', 'Figma', 'clean', 'SEO', 'responsive', 'Finsweet', 'forms', 'launch', 'Relume', 'WordPress', 'migration', 'handover', 'components', 'mobile', 'details', 'Zapier', 'Client-First', 'pages', 'ship'];
+const pileHot = ['Webflow', 'pixel-perfect', 'fast', 'Figma', 'launch'];
+
 const steps = [
   { t: 'Intro call', p: 'A short call about your project, your audience, your deadline and your budget.', tags: ['Free call', 'Goals', 'Timeline'], icon: 'chat' },
   { t: 'Scope & quote', p: 'I write down what gets built, when and for how much. You get a clear quote before work starts.', tags: ['Scope', 'Planning', 'Quote'], icon: 'doc' },
@@ -115,6 +119,13 @@ const dotIcons = steps.map((s) => `<svg xmlns="http://www.w3.org/2000/svg" viewB
         <div class="wm__word" data-turn="out">{[...'YK STUDIO'].map((l, i) => <span style={`--i:${i}`}>{l === ' ' ? ' ' : l}</span>)}</div>
         <div class="wm__word" data-turn="in" aria-hidden="true">{[...'YK STUDIO'].map((l, i) => <span style={`--i:${i}`}>{l === ' ' ? ' ' : l}</span>)}</div>
       </div></div>
+    </section>
+
+    <section class="pile-sec" aria-labelledby="pileTitle">
+      <h2 class="sr-only" id="pileTitle">What I work with</h2>
+      <div class="pile" id="pile">
+        {pile.map((w) => <span class={pileHot.includes(w) ? "pill pill--hot" : "pill"}>{w}</span>)}
+      </div>
     </section>
 
     <section class="section section--dark dots-bg" id="about">
