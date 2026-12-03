@@ -165,7 +165,7 @@ document.getElementById('orbitPrev')?.addEventListener('click', () => orbitJump(
 document.getElementById('orbitNext')?.addEventListener('click', () => orbitJump(1));
 
 // ---------- Dot field: a picture made of dots, with a cursor lens ----------
-type Layout = (W: number, H: number) => { size: number; x: number; y: number };
+type Layout = (W: number, H: number) => { size: number; x: number; y: number; h?: number };
 class DotField {
   ctx: CanvasRenderingContext2D;
   W = 0; H = 0; count = 0;
@@ -203,16 +203,16 @@ class DotField {
     if (!this.W || !this.H) return;
     this.canvas.width = this.W * dpr; this.canvas.height = this.H * dpr;
     this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const { size, x: ox, y: oy } = this.layout(this.W, this.H);
-    const s = Math.max(1, Math.round(size));
+    const { size, x: ox, y: oy, h } = this.layout(this.W, this.H);
+    const s = Math.max(1, Math.round(size)), sh = Math.max(1, Math.round(h ?? size));
     const off = document.createElement('canvas');
-    off.width = s; off.height = s;
-    const o = off.getContext('2d')!;
-    o.drawImage(this.img, 0, 0, s, s);
-    const data = o.getImageData(0, 0, s, s).data;
+    off.width = s; off.height = sh;
+    const o = off.getContext('2d', { willReadFrequently: true })!;
+    o.drawImage(this.img, 0, 0, s, sh);
+    const data = o.getImageData(0, 0, s, sh).data;
     const xs: number[] = [], ys: number[] = [];
     const g = this.opt.gap;
-    for (let y = 0; y < s; y += g) for (let x = 0; x < s; x += g) {
+    for (let y = 0; y < sh; y += g) for (let x = 0; x < s; x += g) {
       if (data[(y * s + x) * 4 + 3] > 128) {
         const gx = ox + x, gy = oy + y;
         if (gx > -10 && gx < this.W + 10 && gy < this.H + 10) { xs.push(gx); ys.push(gy); }
@@ -335,28 +335,38 @@ if (trail && !reduced && matchMedia('(hover: hover)').matches) {
 // ---------- Contact form (no backend yet) ----------
 document.getElementById('contactForm')?.addEventListener('submit', (e) => e.preventDefault());
 
-// ---------- Footer: shimmering blue noise ----------
-const noise = document.getElementById('noise') as HTMLCanvasElement | null;
-if (noise) {
-  const nctx = noise.getContext('2d')!;
-  const color = css('--accent');
-  let lastT = 0, on = false;
-  const draw = (t: number) => {
-    if (!on) return;
-    if (t - lastT > 120) {
-      lastT = t;
-      const w = noise.clientWidth, h = noise.clientHeight;
-      if (noise.width !== w) { noise.width = w; noise.height = h; }
-      nctx.clearRect(0, 0, w, h);
-      nctx.fillStyle = color;
-      const n = Math.floor(w * h / 60);
-      for (let i = 0; i < n; i++) {
-        const y = Math.random() * h;
-        if (Math.random() > 0.25 + 0.75 * (y / h)) continue;
-        nctx.fillRect(Math.random() * w, y, 1.4, 1.4);
-      }
-    }
-    requestAnimationFrame(draw);
+// ---------- Footer: YK STUDIO wordmark made of dots ----------
+const footCanvas = document.getElementById('footerDots') as HTMLCanvasElement | null;
+if (footCanvas) {
+  const makeMask = () => {
+    const font = css('--display');
+    const m = document.createElement('canvas');
+    const x = m.getContext('2d')!;
+    const F = 400, text = 'YK STUDIO';
+    x.font = "600 " + F + "px " + font;
+    const mt = x.measureText(text);
+    const w = Math.ceil(mt.actualBoundingBoxLeft + mt.actualBoundingBoxRight);
+    const h = Math.ceil(mt.actualBoundingBoxAscent + mt.actualBoundingBoxDescent);
+    m.width = w; m.height = h;
+    x.font = "600 " + F + "px " + font;
+    x.fillStyle = '#fff';
+    x.fillText(text, mt.actualBoundingBoxLeft, mt.actualBoundingBoxAscent);
+    return { url: m.toDataURL(), ratio: h / w };
   };
-  new IntersectionObserver(([e]) => { on = e.isIntersecting; if (on) requestAnimationFrame(draw); }).observe(noise);
+  const start = () => {
+    const { url, ratio } = makeMask();
+    footCanvas.style.aspectRatio = String(1 / ratio);
+    const field = new DotField(footCanvas, footCanvas.parentElement as HTMLElement,
+      (W) => ({ size: W, h: W * ratio, x: 0, y: 0 }),
+      { gap: 4, size: 2, radius: 110, color: css('--accent') });
+    field.load(url);
+  };
+  // dots fly in and assemble the first time the footer comes into view
+  const io = new IntersectionObserver(([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const family = css('--display').split(',')[0];
+    (document.fonts ? document.fonts.load('600 100px ' + family).catch(() => null) : Promise.resolve()).then(start);
+  }, { rootMargin: '0px 0px -10% 0px' });
+  io.observe(footCanvas);
 }

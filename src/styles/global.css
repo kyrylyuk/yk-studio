@@ -375,7 +375,8 @@ details p { padding: 0 3rem 1.25rem 0; color: var(--muted); }
 .footer__grid a:hover { color: var(--accent); }
 .footer__heading { font-size: var(--text-caption); text-transform: uppercase; color: var(--muted); letter-spacing: 0; margin-bottom: .4rem; }
 .footer__bottom { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; padding: var(--space-xl) 0 var(--space-lg); font-size: .8125rem; color: var(--muted); }
-.footer__noise { display: block; width: 100%; height: 40vh; }
+.footer__mark { overflow: hidden; }
+.footer__dots { display: block; width: 100%; aspect-ratio: 4.6; }
 
 /* ===== Reveal (only when JS runs) ===== */
 .js .reveal { opacity: 0; transform: translateY(40px); transition: opacity var(--dur-reveal) var(--ease), transform var(--dur-reveal) var(--ease); }
