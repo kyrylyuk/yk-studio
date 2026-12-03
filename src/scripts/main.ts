@@ -259,10 +259,6 @@ class DotField {
       px[i] += vx[i]; py[i] += vy[i];
       ctx.fillRect(px[i], py[i], sz, sz);
     }
-    if (mouse.ring > 0.02) {
-      ctx.beginPath(); ctx.arc(mouse.x, mouse.y, R, 0, Math.PI * 2);
-      ctx.globalAlpha = 0.85 * mouse.ring; ctx.strokeStyle = this.opt.color; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1;
-    }
     if (this.visible) requestAnimationFrame(this.frame); else this.running = false;
   };
 }
